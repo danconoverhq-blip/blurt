@@ -1,0 +1,656 @@
+/* The "Night sky" motion and scenery shared by the startup journey and the
+   app after it: the sky, the travelling B-face, how screens arrive, and the
+   small celebrations. Colours come from theme.css. */
+
+/* ---------- the sky: two soft lights that drift from step to step ---------- */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-background);
+}
+.sky-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  transition:
+    transform 1.6s var(--ease-glide),
+    opacity 1.2s ease;
+}
+.sky-glow.is-coral {
+  left: -90px;
+  top: -120px;
+  width: 340px;
+  height: 340px;
+  background: var(--sky-coral);
+  opacity: var(--sky-coral-opacity);
+}
+.sky-glow.is-violet {
+  right: -140px;
+  bottom: -170px;
+  width: 380px;
+  height: 380px;
+  background: var(--sky-violet);
+  opacity: var(--sky-violet-opacity);
+}
+/* Offsets are in window fractions, so the lights keep their places when the
+   window is resized. */
+.sky[data-step="intro"] .is-coral {
+  transform: translate(35vw, 32vh) scale(1.15);
+}
+.sky[data-step="intro"] .is-violet {
+  transform: translate(-29vw, -25vh);
+}
+.sky[data-step="welcome"] .is-coral {
+  transform: translate(36vw, -7vh);
+}
+.sky[data-step="permissions"] .is-coral {
+  transform: translate(72vw, 7vh);
+}
+.sky[data-step="permissions"] .is-violet {
+  transform: translate(-72vw, -7vh);
+}
+.sky[data-step="model"] .is-coral {
+  transform: translate(-6vw, 43vh);
+}
+.sky[data-step="model"] .is-violet {
+  transform: translate(-6vw, -63vh);
+}
+.sky[data-step="demo"] .is-coral {
+  transform: translate(67vw, 50vh);
+}
+.sky[data-step="demo"] .is-violet {
+  transform: translate(-69vw, -55vh);
+}
+.sky[data-step="try"] .is-coral,
+.sky[data-step="done"] .is-coral {
+  transform: translate(65vw, -5vh);
+}
+.sky[data-step="try"] .is-violet,
+.sky[data-step="done"] .is-violet {
+  transform: translate(-78vw, -3vh);
+}
+/* The app after the journey: the same sky, turned down. */
+.sky[data-step="main"] .is-coral {
+  transform: translate(-20px, -60px) scale(0.8);
+  opacity: calc(var(--sky-coral-opacity) * 0.9);
+}
+.sky[data-step="main"] .is-violet {
+  transform: translate(60px, 120px) scale(0.8);
+  opacity: calc(var(--sky-violet-opacity) * 0.5);
+}
+.sky-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffd9a0;
+  opacity: calc(var(--sky-stars) * 0.75);
+  animation: sky-twinkle 4.2s ease-in-out infinite;
+  transition: opacity 0.6s ease;
+}
+.sky-star.is-white {
+  width: 2px;
+  height: 2px;
+  background: #fff;
+}
+.sky[data-step="main"] .sky-star {
+  opacity: 0;
+  animation: none;
+}
+@keyframes sky-twinkle {
+  50% {
+    opacity: calc(var(--sky-stars) * 0.2);
+    transform: scale(0.6);
+  }
+}
+
+/* ---------- the B-face ---------- */
+.m-eye,
+.m-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.m-pupil {
+  transition: transform 140ms ease-out;
+}
+.m-mouth {
+  transition: transform 250ms var(--ease-glide);
+}
+.is-blinking .m-eye {
+  animation: m-blink 170ms ease-in-out;
+}
+@keyframes m-blink {
+  50% {
+    transform: scaleY(0.08);
+  }
+}
+/* Talking: while it listens, and when it says hello. */
+.is-talking .m-mouth {
+  animation: m-talk 300ms ease-in-out infinite alternate;
+}
+@keyframes m-talk {
+  0% {
+    transform: scale(0.8, 0.38);
+  }
+  45% {
+    transform: scale(1.04, 1.1);
+  }
+  100% {
+    transform: scale(0.9, 0.66);
+  }
+}
+.m-hop {
+  animation: m-hop 750ms var(--ease-glide);
+}
+@keyframes m-hop {
+  0% {
+    transform: none;
+  }
+  22% {
+    transform: translateY(6%) scale(1.1, 0.88);
+  }
+  48% {
+    transform: translateY(-30%) scale(0.94, 1.08);
+  }
+  74% {
+    transform: translateY(3%) scale(1.06, 0.94);
+  }
+  100% {
+    transform: none;
+  }
+}
+.m-pop {
+  animation: m-pop 900ms var(--ease-spring) both;
+}
+@keyframes m-pop {
+  0% {
+    transform: scale(0) rotate(-40deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+.m-float {
+  animation: m-float 3.6s ease-in-out infinite;
+}
+@keyframes m-float {
+  50% {
+    transform: translateY(-4%);
+  }
+}
+
+/* The one that travels: fixed over the journey, moved to each screen's anchor
+   (JourneyStage.tsx). Its box is the B at 46×56; anchors scale it. */
+.journey-mascot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  width: 46px;
+  height: 56px;
+  transform-origin: 0 0;
+  opacity: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.journey-mascot[data-shown] {
+  opacity: 1;
+}
+/* Placed once without moving; after that it glides. */
+.journey-mascot[data-glides] {
+  transition:
+    transform 850ms var(--ease-glide),
+    opacity 160ms ease;
+}
+.journey-mascot:not([data-shown]) {
+  pointer-events: none;
+}
+.journey-tilt,
+.journey-anim {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* About its centre, so the drawn B stays centred on its anchor. */
+.journey-tilt {
+  transform: rotate(-8deg);
+}
+.journey-mascot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* While the travelling B is on its way to Try it's corner, the one that lives
+   there waits out of sight; then they swap. */
+html[data-mascot="travelling"] .try-pose {
+  opacity: 0;
+}
+html[data-mascot="travelling"] .try-glove .animate-wave {
+  animation-play-state: paused;
+}
+/* Demo ↔ Try it is a view transition (screenTransitions.css): the B jumps and
+   the transition carries it, above the zooming screen. */
+html[data-sflow] .journey-mascot {
+  transition: none;
+  view-transition-name: sf-mascot;
+}
+html[data-sflow]::view-transition-group(sf-mascot) {
+  z-index: 3;
+}
+html[data-sflow]::view-transition-old(sf-mascot) {
+  display: none;
+}
+html[data-sflow]::view-transition-new(sf-mascot) {
+  animation: none;
+}
+
+/* ---------- the opening moment ---------- */
+.opening {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  user-select: none;
+}
+.opening-lock {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin-top: -30px;
+}
+.opening-anchor {
+  display: block;
+  flex: none;
+  width: 103.5px;
+  height: 126px;
+}
+.opening-lurt {
+  display: block;
+  margin-bottom: 12px;
+  overflow: visible;
+  opacity: 0;
+}
+.opening[data-beat="name"] .opening-lurt,
+.opening[data-beat="byline"] .opening-lurt {
+  opacity: 1;
+  animation: lurt-reveal 700ms var(--ease-glide) both;
+}
+@keyframes lurt-reveal {
+  from {
+    clip-path: inset(-20% 100% -20% -20%);
+    transform: translateX(-22%);
+  }
+  to {
+    clip-path: inset(-20% -20% -20% -20%);
+  }
+}
+/* Welcome's own copy of the name does the same when the screen arrives. */
+.journey-screen[data-enter] .welcome-lurt {
+  animation: lurt-reveal 700ms var(--ease-glide) 120ms both;
+}
+.opening-by {
+  margin-top: 18px;
+  font: 600 14px/1 var(--font-ui);
+  letter-spacing: 0.02em;
+  color: var(--color-ink-2);
+  opacity: 0;
+}
+.opening[data-beat="byline"] .opening-by {
+  opacity: 1;
+  animation: journey-fadeup 600ms var(--ease-glide) both;
+}
+.opening[data-leaving] {
+  animation: journey-leave 240ms ease forwards;
+}
+@keyframes journey-fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* ---------- screens arriving and leaving ---------- */
+.journey-screen {
+  --dx: 22px;
+}
+[data-dir="back"] > * > .journey-screen {
+  --dx: -22px;
+}
+[dir="rtl"] .journey-screen {
+  --dx: -22px;
+}
+[dir="rtl"] [data-dir="back"] > * > .journey-screen {
+  --dx: 22px;
+}
+/* Each part rises in turn (`--i`); only on a plain arrival, since a view
+   transition brings its own motion. */
+.journey-screen[data-enter] .journey-rise {
+  animation: journey-enter 600ms var(--ease-glide) backwards;
+  animation-delay: calc(70ms + var(--i, 0) * 55ms);
+}
+.journey-screen[data-enter] .journey-stagger > :nth-child(1) {
+  --i: 2;
+}
+.journey-screen[data-enter] .journey-stagger > :nth-child(2) {
+  --i: 3;
+}
+.journey-screen[data-enter] .journey-stagger > :nth-child(3) {
+  --i: 4;
+}
+.journey-screen[data-enter] .journey-stagger > :nth-child(n + 4) {
+  --i: 5;
+}
+.journey-screen[data-enter] .journey-stagger > * {
+  animation: journey-enter 600ms var(--ease-glide) backwards;
+  animation-delay: calc(70ms + var(--i, 0) * 55ms);
+}
+@keyframes journey-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--dx), 4px, 0);
+  }
+}
+.journey-screen[data-leaving] {
+  animation: journey-leave 200ms ease forwards;
+}
+@keyframes journey-leave {
+  to {
+    opacity: 0;
+    transform: translate3d(calc(var(--dx, 22px) * -1), 0, 0);
+  }
+}
+
+/* ---------- progress: the step you're on fills with coral ---------- */
+.journey-step {
+  position: relative;
+  height: 5px;
+  width: 14px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--color-line-strong);
+  transition:
+    width 550ms var(--ease-glide),
+    background-color 400ms ease;
+}
+.journey-step.is-past {
+  background: var(--color-ink-3);
+}
+.journey-step.is-now {
+  width: 34px;
+}
+.journey-step.is-now::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--color-logo-primary),
+    var(--color-background-ui)
+  );
+  animation: journey-fill 700ms var(--ease-glide) both;
+}
+[dir="rtl"] .journey-step.is-now::after {
+  animation-name: journey-fill-rtl;
+}
+@keyframes journey-fill {
+  from {
+    transform: translateX(-101%);
+  }
+}
+@keyframes journey-fill-rtl {
+  from {
+    transform: translateX(101%);
+  }
+}
+
+/* ---------- the primary button ---------- */
+.btn-primary {
+  border-color: transparent;
+  background: linear-gradient(
+    180deg,
+    var(--color-background-ui-hi),
+    var(--color-background-ui)
+  );
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 10px 22px -10px rgb(229 50 90 / 0.85);
+  transition:
+    transform 180ms var(--ease-glide),
+    box-shadow 250ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    0 14px 26px -10px rgb(229 50 90 / 0.95);
+}
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.965);
+}
+.btn-primary:focus-visible {
+  outline: 2px solid var(--color-logo-primary);
+  outline-offset: 2px;
+}
+.btn-primary:disabled {
+  border-color: var(--color-line);
+  background: var(--color-wash);
+  color: var(--color-ink-3);
+  box-shadow: none;
+  opacity: 1;
+}
+.btn-arrow {
+  flex: none;
+  transition: transform 250ms var(--ease-glide);
+}
+button:hover:not(:disabled) > .btn-arrow {
+  transform: translateX(3px);
+}
+[dir="rtl"] .btn-arrow {
+  scale: -1 1;
+}
+[dir="rtl"] button:hover:not(:disabled) > .btn-arrow {
+  transform: translateX(-3px);
+}
+
+/* ---------- small celebrations ---------- */
+/* Something chosen pops in: language chips, "Allowed". */
+.journey-pop {
+  animation: journey-pop 450ms var(--ease-spring);
+}
+@keyframes journey-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+/* A check that draws itself. */
+.journey-draw path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: journey-draw 450ms 100ms var(--ease-glide) forwards;
+}
+@keyframes journey-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.confetti {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  z-index: 6;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.confetti i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--c);
+  animation: confetti 900ms var(--ease-glide) both;
+}
+.confetti i:nth-child(3n) {
+  width: 5px;
+  height: 9px;
+}
+.confetti i:nth-child(4n) {
+  border-radius: 50%;
+}
+@keyframes confetti {
+  from {
+    transform: translate(0, 0) rotate(0);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--tx), var(--ty)) rotate(var(--r));
+    opacity: 0;
+  }
+}
+
+/* ---------- the app after the journey ---------- */
+/* Settings arrive the way a journey screen does. */
+.app-arrive {
+  animation: app-arrive 500ms var(--ease-glide) backwards;
+}
+@keyframes app-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(6px);
+  }
+}
+/* A settings page, swapped in. */
+.page-rise > * {
+  animation: journey-fadeup 420ms var(--ease-glide) backwards;
+}
+.page-rise > :nth-child(2) {
+  animation-delay: 50ms;
+}
+.page-rise > :nth-child(3) {
+  animation-delay: 100ms;
+}
+.page-rise > :nth-child(n + 4) {
+  animation-delay: 150ms;
+}
+/* The sidebar's marker slides to the page you're on. */
+.nav-marker {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--color-pick-soft);
+  box-shadow: inset 0 0 0 1px var(--color-pick);
+  transition: transform 500ms var(--ease-glide);
+  pointer-events: none;
+}
+/* Ready: a slow pulse on the footer's dot. */
+.live-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-moss);
+  box-shadow: 0 0 0 0 var(--color-moss-wash);
+  animation: live-dot 2.4s ease-in-out infinite;
+}
+@keyframes live-dot {
+  50% {
+    box-shadow: 0 0 0 5px transparent;
+  }
+}
+
+/* Reduced motion: nothing loops or travels; things just appear. Onboarding
+   also has the blanket 1ms rule in App.css. */
+/* Sliders: a white thumb on the coral fill, the same pair as the switch. */
+.ui-range::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--range-thumb, 16px);
+  height: var(--range-thumb, 16px);
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 0.35),
+    0 0 0 1px var(--color-line-strong);
+  transition: scale 0.18s var(--ease-spring);
+}
+.ui-range:not(:disabled):active::-webkit-slider-thumb {
+  scale: 1.15;
+}
+.ui-range::-moz-range-thumb {
+  width: var(--range-thumb, 16px);
+  height: var(--range-thumb, 16px);
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 0.35),
+    0 0 0 1px var(--color-line-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-glow,
+  .sky-star,
+  .journey-mascot[data-glides],
+  .m-pupil,
+  .m-mouth,
+  .journey-step,
+  .btn-primary,
+  .btn-arrow,
+  .nav-marker {
+    transition: none !important;
+  }
+  .sky-star,
+  .is-blinking .m-eye,
+  .is-talking .m-mouth,
+  .m-hop,
+  .m-pop,
+  .m-float,
+  .opening-lurt,
+  .journey-screen[data-enter] .welcome-lurt,
+  .opening-by,
+  .opening[data-leaving],
+  .journey-screen[data-enter] .journey-rise,
+  .journey-screen[data-enter] .journey-stagger > *,
+  .journey-screen[data-leaving],
+  .journey-step.is-now::after,
+  .journey-pop,
+  .journey-draw path,
+  .confetti i,
+  .app-arrive,
+  .page-rise > *,
+  .live-dot {
+    animation: none !important;
+  }
+  .journey-draw path {
+    stroke-dashoffset: 0;
+  }
+  .confetti {
+    display: none;
+  }
+  .btn-primary:hover:not(:disabled),
+  .btn-primary:active:not(:disabled),
+  button:hover:not(:disabled) > .btn-arrow {
+    transform: none;
+  }
+}

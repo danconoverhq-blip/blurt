@@ -1,0 +1,337 @@
+/* Blurt Colors ("Night sky"): every color the app uses comes from here. Pick
+ * by job: ink-2, ink-3, line-strong, line, wash for text, edges and fills;
+ * surface for cards and panels that sit on the ground; logo-primary /
+ * background-ui for brand and primary actions; pick / pick-soft for the chosen
+ * item; plum, key and key-edge for keycaps; moss / warning / error (+ -wash)
+ * for status. demo-*, sky-*, wordmark and mascot are illustration, not UI.
+ *
+ * Tokens using color-mix() need a precomputed copy in the @supports block at
+ * the end; `bun run check:color-fallbacks` verifies it.
+ */
+
+:root {
+  /* Palette source of truth. Each themed color is defined once as a
+     light/dark pair; the active tokens below and the `data-theme` overrides
+     reference these, so a hex value lives in exactly one place. */
+  --light-color-text: #22101a;
+  --light-color-background: #fbf8fb;
+  --light-color-logo-primary: #ff4d6d;
+  --light-color-logo-stroke: #3a1620;
+
+  /* Dark is the night sky of the app icon's tile (#1e1838), a step deeper. */
+  --dark-color-text: #f6f3fb;
+  --dark-color-background: #171331;
+  --dark-color-logo-primary: #ff6b84;
+
+  /* Cards and panels: a step up from the ground. */
+  --light-color-surface: #ffffff;
+  --dark-color-surface: #221c42;
+  /* What floats over a surface: bubbles, tray panels, keycaps. */
+  --light-color-surface-2: #ffffff;
+  --dark-color-surface-2: #2b2452;
+
+  /* Status colors. Each has a -wash tint below. */
+  --light-color-warning: #d97706;
+  --light-color-error: #dc2626;
+  --dark-color-warning: #fbbf24;
+  --dark-color-error: #f87171;
+
+  /* Success. Pink already means "recording", so it gets its own hue. */
+  --light-color-moss: #2f7d5b;
+  --dark-color-moss: #86c9a4;
+
+  /* Plum: the ink on keycaps and tips. */
+  --light-color-plum: var(--light-color-logo-stroke);
+  --dark-color-plum: var(--dark-color-text);
+
+  /* Keycaps: the cap and its edge (the drop under it is the same edge). */
+  --light-color-key: var(--light-color-surface-2);
+  --dark-color-key: var(--dark-color-surface-2);
+  --light-color-key-edge: #3a1620;
+  --dark-color-key-edge: rgba(255, 255, 255, 0.38);
+
+  /* The chosen item: its edge and its fill. Coral, like everything "on". */
+  --light-color-pick: rgba(229, 50, 90, 0.55);
+  --dark-color-pick: rgba(255, 107, 132, 0.6);
+  --light-color-pick-soft: rgba(255, 77, 109, 0.11);
+  --dark-color-pick-soft: rgba(255, 107, 132, 0.15);
+
+  /* Grey steps, as tints of the text: secondary text, hints/icons, control
+     edges, dividers, hover fill. */
+  --light-color-ink-2: rgba(34, 16, 26, 0.72);
+  --dark-color-ink-2: rgba(246, 243, 251, 0.72);
+  --light-color-ink-3: rgba(34, 16, 26, 0.58);
+  --dark-color-ink-3: rgba(246, 243, 251, 0.56);
+  --light-color-line-strong: rgba(58, 22, 32, 0.26);
+  --dark-color-line-strong: rgba(255, 255, 255, 0.2);
+  --light-color-line: rgba(58, 22, 32, 0.11);
+  --dark-color-line: rgba(255, 255, 255, 0.09);
+  --light-color-wash: rgba(58, 22, 32, 0.045);
+  --dark-color-wash: rgba(255, 255, 255, 0.055);
+  /* The far end of a capture slot's breathing edge (KeySlot). */
+  --light-color-plum-faint: rgba(58, 22, 32, 0.22);
+  --dark-color-plum-faint: rgba(246, 243, 251, 0.22);
+
+  /* The drawn desktop's app windows and panels (Demo, Try it, All set). */
+  --light-color-demo-window: #ffffff;
+  --dark-color-demo-window: #221c42;
+
+  /* The drawn desktop's wallpaper. */
+  --light-demo-wallpaper:
+    radial-gradient(
+      110% 90% at 92% 108%,
+      rgba(255, 77, 109, 0.36) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      90% 80% at 4% -8%,
+      rgba(160, 140, 230, 0.5) 0%,
+      transparent 62%
+    ),
+    #efe8f6;
+  --dark-demo-wallpaper:
+    radial-gradient(
+      110% 90% at 92% 108%,
+      rgba(255, 107, 132, 0.34) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      90% 80% at 4% -8%,
+      rgba(124, 104, 192, 0.5) 0%,
+      transparent 62%
+    ),
+    #120f27;
+
+  /* The sky behind the journey and the app: two soft glows, how strong. */
+  --sky-coral: #ff5a78;
+  --sky-violet: #7c68c0;
+  --light-sky-coral-opacity: 0.2;
+  --dark-sky-coral-opacity: 0.3;
+  --light-sky-violet-opacity: 0.24;
+  --dark-sky-violet-opacity: 0.34;
+  --light-sky-stars: 0;
+  --dark-sky-stars: 1;
+
+  /* The wordmark. Dark mode outlines it in white to cut down on pinks. */
+  --light-color-wordmark: var(--light-color-logo-primary);
+  --light-color-wordmark-stroke: var(--light-color-logo-stroke);
+  --dark-color-wordmark: var(--dark-color-logo-primary);
+  --dark-color-wordmark-stroke: var(--dark-color-text);
+
+  /* Mascot outline and face; dark mode uses the background, not muddy plum. */
+  --light-color-mascot-line: var(--light-color-logo-stroke);
+  --dark-color-mascot-line: var(--dark-color-background);
+
+  /* Demo's recording pill ring and shadow. */
+  --light-demo-pill-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-background-ui) 16%, transparent),
+    0 10px 26px -10px rgba(0, 0, 0, 0.35);
+  --dark-demo-pill-shadow:
+    0 0 0 1px
+      color-mix(in srgb, var(--dark-color-logo-primary) 20%, transparent),
+    0 10px 26px -10px rgba(0, 0, 0, 0.6);
+
+  /* Status tints for the box behind a status color. */
+  --light-color-moss-wash: color-mix(
+    in srgb,
+    var(--light-color-moss) 12%,
+    var(--light-color-background)
+  );
+  --dark-color-moss-wash: color-mix(
+    in srgb,
+    var(--dark-color-moss) 14%,
+    var(--dark-color-background)
+  );
+  --light-color-warning-wash: color-mix(
+    in srgb,
+    var(--light-color-warning) 12%,
+    var(--light-color-background)
+  );
+  --dark-color-warning-wash: color-mix(
+    in srgb,
+    var(--dark-color-warning) 14%,
+    var(--dark-color-background)
+  );
+  --light-color-error-wash: color-mix(
+    in srgb,
+    var(--light-color-error) 12%,
+    var(--light-color-background)
+  );
+  --dark-color-error-wash: color-mix(
+    in srgb,
+    var(--dark-color-error) 14%,
+    var(--dark-color-background)
+  );
+
+  /* Tokens that do not change between light and dark */
+  --color-background-ui: #e5325a;
+  /* The top of the primary button's gradient. */
+  --color-background-ui-hi: #ee4068;
+  --color-mid-gray: #808080;
+
+  /* Active palette — defaults to light, follows the OS via the media query
+     below, or is forced by `data-theme` (see the overrides below). */
+  --color-text: var(--light-color-text);
+  --color-background: var(--light-color-background);
+  --color-surface: var(--light-color-surface);
+  --color-surface-2: var(--light-color-surface-2);
+  --color-logo-primary: var(--light-color-logo-primary);
+  --color-warning: var(--light-color-warning);
+  --color-error: var(--light-color-error);
+  --color-moss: var(--light-color-moss);
+  --color-plum: var(--light-color-plum);
+  --color-key: var(--light-color-key);
+  --color-key-edge: var(--light-color-key-edge);
+  --color-pick: var(--light-color-pick);
+  --color-pick-soft: var(--light-color-pick-soft);
+  --color-ink-2: var(--light-color-ink-2);
+  --color-ink-3: var(--light-color-ink-3);
+  --color-line-strong: var(--light-color-line-strong);
+  --color-line: var(--light-color-line);
+  --color-wash: var(--light-color-wash);
+  --color-plum-faint: var(--light-color-plum-faint);
+  --demo-pill-shadow: var(--light-demo-pill-shadow);
+  --color-demo-window: var(--light-color-demo-window);
+  --demo-wallpaper: var(--light-demo-wallpaper);
+  --sky-coral-opacity: var(--light-sky-coral-opacity);
+  --sky-violet-opacity: var(--light-sky-violet-opacity);
+  --sky-stars: var(--light-sky-stars);
+  --color-wordmark: var(--light-color-wordmark);
+  --color-wordmark-stroke: var(--light-color-wordmark-stroke);
+  --color-mascot-line: var(--light-color-mascot-line);
+  --color-moss-wash: var(--light-color-moss-wash);
+  --color-warning-wash: var(--light-color-warning-wash);
+  --color-error-wash: var(--light-color-error-wash);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: var(--dark-color-text);
+    --color-background: var(--dark-color-background);
+    --color-surface: var(--dark-color-surface);
+    --color-surface-2: var(--dark-color-surface-2);
+    --color-logo-primary: var(--dark-color-logo-primary);
+    --color-warning: var(--dark-color-warning);
+    --color-error: var(--dark-color-error);
+    --color-moss: var(--dark-color-moss);
+    --color-plum: var(--dark-color-plum);
+    --color-key: var(--dark-color-key);
+    --color-key-edge: var(--dark-color-key-edge);
+    --color-pick: var(--dark-color-pick);
+    --color-pick-soft: var(--dark-color-pick-soft);
+    --color-ink-2: var(--dark-color-ink-2);
+    --color-ink-3: var(--dark-color-ink-3);
+    --color-line-strong: var(--dark-color-line-strong);
+    --color-line: var(--dark-color-line);
+    --color-wash: var(--dark-color-wash);
+    --color-plum-faint: var(--dark-color-plum-faint);
+    --demo-pill-shadow: var(--dark-demo-pill-shadow);
+    --color-demo-window: var(--dark-color-demo-window);
+    --demo-wallpaper: var(--dark-demo-wallpaper);
+    --sky-coral-opacity: var(--dark-sky-coral-opacity);
+    --sky-violet-opacity: var(--dark-sky-violet-opacity);
+    --sky-stars: var(--dark-sky-stars);
+    --color-wordmark: var(--dark-color-wordmark);
+    --color-wordmark-stroke: var(--dark-color-wordmark-stroke);
+    --color-mascot-line: var(--dark-color-mascot-line);
+    --color-moss-wash: var(--dark-color-moss-wash);
+    --color-warning-wash: var(--dark-color-warning-wash);
+    --color-error-wash: var(--dark-color-error-wash);
+  }
+}
+
+/*
+ * Explicit theme override, driven by the `theme` setting via
+ * `document.documentElement.dataset.theme`. When set, the higher-specificity
+ * attribute selectors win over the `prefers-color-scheme` media query above,
+ * so a user can keep Blurt light or dark regardless of the OS setting.
+ * `system` (or no attribute) leaves the OS in charge.
+ *
+ * Lives here (not in App.css) so every window that imports the shared palette —
+ * the settings window and the recording overlay alike — honours the override.
+ */
+:root[data-theme="light"] {
+  --color-text: var(--light-color-text);
+  --color-background: var(--light-color-background);
+  --color-surface: var(--light-color-surface);
+  --color-surface-2: var(--light-color-surface-2);
+  --color-logo-primary: var(--light-color-logo-primary);
+  --color-warning: var(--light-color-warning);
+  --color-error: var(--light-color-error);
+  --color-moss: var(--light-color-moss);
+  --color-plum: var(--light-color-plum);
+  --color-key: var(--light-color-key);
+  --color-key-edge: var(--light-color-key-edge);
+  --color-pick: var(--light-color-pick);
+  --color-pick-soft: var(--light-color-pick-soft);
+  --color-ink-2: var(--light-color-ink-2);
+  --color-ink-3: var(--light-color-ink-3);
+  --color-line-strong: var(--light-color-line-strong);
+  --color-line: var(--light-color-line);
+  --color-wash: var(--light-color-wash);
+  --color-plum-faint: var(--light-color-plum-faint);
+  --demo-pill-shadow: var(--light-demo-pill-shadow);
+  --color-demo-window: var(--light-color-demo-window);
+  --demo-wallpaper: var(--light-demo-wallpaper);
+  --sky-coral-opacity: var(--light-sky-coral-opacity);
+  --sky-violet-opacity: var(--light-sky-violet-opacity);
+  --sky-stars: var(--light-sky-stars);
+  --color-wordmark: var(--light-color-wordmark);
+  --color-wordmark-stroke: var(--light-color-wordmark-stroke);
+  --color-mascot-line: var(--light-color-mascot-line);
+  --color-moss-wash: var(--light-color-moss-wash);
+  --color-warning-wash: var(--light-color-warning-wash);
+  --color-error-wash: var(--light-color-error-wash);
+}
+
+:root[data-theme="dark"] {
+  --color-text: var(--dark-color-text);
+  --color-background: var(--dark-color-background);
+  --color-surface: var(--dark-color-surface);
+  --color-surface-2: var(--dark-color-surface-2);
+  --color-logo-primary: var(--dark-color-logo-primary);
+  --color-warning: var(--dark-color-warning);
+  --color-error: var(--dark-color-error);
+  --color-moss: var(--dark-color-moss);
+  --color-plum: var(--dark-color-plum);
+  --color-key: var(--dark-color-key);
+  --color-key-edge: var(--dark-color-key-edge);
+  --color-pick: var(--dark-color-pick);
+  --color-pick-soft: var(--dark-color-pick-soft);
+  --color-ink-2: var(--dark-color-ink-2);
+  --color-ink-3: var(--dark-color-ink-3);
+  --color-line-strong: var(--dark-color-line-strong);
+  --color-line: var(--dark-color-line);
+  --color-wash: var(--dark-color-wash);
+  --color-plum-faint: var(--dark-color-plum-faint);
+  --demo-pill-shadow: var(--dark-demo-pill-shadow);
+  --color-demo-window: var(--dark-color-demo-window);
+  --demo-wallpaper: var(--dark-demo-wallpaper);
+  --sky-coral-opacity: var(--dark-sky-coral-opacity);
+  --sky-violet-opacity: var(--dark-sky-violet-opacity);
+  --sky-stars: var(--dark-sky-stars);
+  --color-wordmark: var(--dark-color-wordmark);
+  --color-wordmark-stroke: var(--dark-color-wordmark-stroke);
+  --color-mascot-line: var(--dark-color-mascot-line);
+  --color-moss-wash: var(--dark-color-moss-wash);
+  --color-warning-wash: var(--dark-color-warning-wash);
+  --color-error-wash: var(--dark-color-error-wash);
+}
+
+/* No color-mix() in old WebKit (macOS 10.15–12): these tokens resolve to
+   transparent there, so they get precomputed values. Mixing with
+   `transparent` is the color at that alpha. */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+  :root {
+    --light-demo-pill-shadow:
+      0 0 0 1px rgba(229, 50, 90, 0.16), 0 10px 26px -10px rgba(0, 0, 0, 0.35);
+    --dark-demo-pill-shadow:
+      0 0 0 1px rgba(255, 107, 132, 0.2), 0 10px 26px -10px rgba(0, 0, 0, 0.6);
+    --light-color-moss-wash: #e3e9e8;
+    --dark-color-moss-wash: #272c41;
+    --light-color-warning-wash: #f7e8de;
+    --dark-color-warning-wash: #372b2f;
+    --light-color-error-wash: #f7dfe2;
+    --dark-color-error-wash: #37203a;
+  }
+}
